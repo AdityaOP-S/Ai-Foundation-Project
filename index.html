@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Roast Co. | Espresso, Pour-Over &amp; Study Hangout, Dehradun</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & BASE STYLES (Zero External Dependencies)
+       ========================================================================= */
+    :root {
+      --bg: #f8f6f2;
+      --surface: #ffffff;
+      --surface-subtle: #f1ede6;
+      --text: #1c1917;
+      --text-muted: #57534e;
+      --border: #e7e2d8;
+      --brand: #7c3f1d;
+      --brand-hover: #5e2e14;
+      --brand-soft: #f6ece4;
+      --accent: #0f766e;
+      --accent-soft: #e6f4f1;
+      --error: #b91c1c;
+      --error-soft: #fef2f2;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(28, 25, 23, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =========================================================================
+       HEADER & NAVIGATION
+       ========================================================================= */
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand-trigger {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      color: inherit;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: var(--brand);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-name {
+      display: block;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .brand-location {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .nav-btn {
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background-color: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    .nav-btn.active {
+      background-color: var(--brand);
+      color: #ffffff;
+    }
+
+    /* =========================================================================
+       LAYOUT & PAGE VIEWS
+       ========================================================================= */
+    main {
+      flex: 1;
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.75rem 1rem 2.5rem;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeSlide 0.2s ease-out;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background-color: var(--brand-soft);
+      color: var(--brand);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      line-height: 1.25;
+      margin-bottom: 0.6rem;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    h3 {
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    /* =========================================================================
+       BUTTONS & GRIDS
+       ========================================================================= */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1.25rem;
+    }
+
+    .btn {
+      padding: 0.65rem 1.15rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--brand);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--brand-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-subtle);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background-color: #e6dfd4;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+
+    .info-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+    }
+
+    .featured-card {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .price {
+      font-weight: 700;
+      color: var(--brand);
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       MENU FILTERS & DIETARY/ALLERGEN BADGES
+       ========================================================================= */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1rem;
+    }
+
+    .filter-btn {
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-subtle);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background-color: var(--brand);
+      color: #ffffff;
+      border-color: var(--brand);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.18rem 0.5rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background-color: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    .badge-vegan {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border-color: #b7dfd7;
+    }
+
+    .menu-card-footer {
+      margin-top: 0.75rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .inline-link-btn {
+      background: none;
+      border: none;
+      color: var(--brand);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* =========================================================================
+       FORMS, ALERTS & SESSION HISTORY
+       ========================================================================= */
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-field {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background-color: #ffffff;
+      color: var(--text);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid var(--brand);
+      border-color: transparent;
+    }
+
+    .notice {
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .notice.show {
+      display: block;
+    }
+
+    .notice-error {
+      background-color: var(--error-soft);
+      color: var(--error);
+      border: 1px solid #fecaca;
+    }
+
+    .notice-success {
+      background-color: var(--accent-soft);
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .history-item {
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .history-item:last-child {
+      border-bottom: none;
+    }
+
+    ul.bullet-list {
+      padding-left: 1.2rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    ul.bullet-list li {
+      margin-bottom: 0.4rem;
+    }
+
+    /* =========================================================================
+       FOOTER
+       ========================================================================= */
+    footer {
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 1.1rem 1rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       TOP NAVIGATION BAR
+       ========================================================================= -->
+  <header>
+    <div class="nav-wrap">
+      <button type="button" class="brand-trigger" onclick="switchView('home')">
+        <span class="brand-mark">AR</span>
+        <span>
+          <span class="brand-name">Apex Roast Co.</span>
+          <span class="brand-location">Bidholi Road, Dehradun</span>
+        </span>
+      </button>
+
+      <nav aria-label="Main Navigation">
+        <button type="button" class="nav-btn active" data-view="home" onclick="switchView('home')">Home</button>
+        <button type="button" class="nav-btn" data-view="menu" onclick="switchView('menu')">Menu</button>
+        <button type="button" class="nav-btn" data-view="about" onclick="switchView('about')">About</button>
+        <button type="button" class="nav-btn" data-view="contact" onclick="switchView('contact')">Contact / Order</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       PAGE VIEWS
+       ========================================================================= -->
+  <main>
+
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view-section active">
+      <div class="card">
+        <span class="eyebrow">All-Day Espresso &bull; Pour-Over &bull; Late-Session Hangout</span>
+        <h1>Sharp Roasts for Long Days in Dehradun.</h1>
+        <p class="muted">
+          <strong>Apex Roast Co.</strong> is an all-day espresso, pour-over, and late-session student hangout café near Bidholi in Dehradun. Drop in between classes for a clean hand-poured coffee, stay through evening project sprints, or grab a warm bite before heading back.
+        </p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="switchView('menu')">Explore Menu</button>
+          <button type="button" class="btn btn-secondary" onclick="switchView('contact')">Order or Reserve Table</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="info-card">
+          <h3>Hours</h3>
+          <p class="muted">Open Daily: <strong>8:30 AM – 1:30 AM</strong><br />All-day espresso, pour-overs, and late study tables.</p>
+        </div>
+        <div class="info-card">
+          <h3>Dehradun Spot</h3>
+          <p class="muted"><strong>Bidholi Main Road</strong>, Dehradun, Uttarakhand — easy access for students and commuters.</p>
+        </div>
+        <div class="info-card">
+          <h3>Late-Session Ready</h3>
+          <p class="muted">Steady Wi-Fi, power outlets along study tables, and quiet corners for group work.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="flex-between" style="margin-bottom: 0.85rem;">
+          <h2>Signature Roasts &amp; Bites</h2>
+          <button type="button" class="inline-link-btn" onclick="switchView('menu')">View full menu &rarr;</button>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 0;">
+          <div class="featured-card">
+            <div>
+              <div class="flex-between">
+                <h3>Apex House Espresso</h3>
+                <span class="price">&#8377;80</span>
+              </div>
+              <p class="muted" style="font-size: 0.85rem;">Balanced double shot with dark cacao and toasted hazelnut notes.</p>
+            </div>
+            <span class="badge badge-vegan">Vegan</span>
+          </div>
+
+          <div class="featured-card">
+            <div>
+              <div class="flex-between">
+                <h3>V60 Estate Pour-Over</h3>
+                <span class="price">&#8377;140</span>
+              </div>
+              <p class="muted" style="font-size: 0.85rem;">Hand-brewed single-origin filter coffee with a crisp, clean finish.</p>
+            </div>
+            <span class="badge badge-vegan">Vegan</span>
+          </div>
+
+          <div class="featured-card">
+            <div>
+              <div class="flex-between">
+                <h3>Spiced Paneer Focaccia</h3>
+                <span class="price">&#8377;110</span>
+              </div>
+              <p class="muted" style="font-size: 0.85rem;">Toasted herb focaccia layered with roasted paneer and green chutney.</p>
+            </div>
+            <span class="badge">Contains Dairy &bull; Gluten</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU VIEW -->
+    <section id="view-menu" class="view-section">
+      <div class="card">
+        <h1>Apex Roast Co. Menu</h1>
+        <p class="muted">Filter by category and check dietary or allergen tags before placing a pre-order.</p>
+
+        <div class="filter-bar" role="group" aria-label="Menu Categories">
+          <button type="button" class="filter-btn active" onclick="filterMenu('all', this)">All</button>
+          <button type="button" class="filter-btn" onclick="filterMenu('espresso', this)">Espresso</button>
+          <button type="button" class="filter-btn" onclick="filterMenu('pour-over', this)">Pour-Over</button>
+          <button type="button" class="filter-btn" onclick="filterMenu('food', this)">Food &amp; Snacks</button>
+        </div>
+      </div>
+
+      <div id="menu-grid" class="grid-2"></div>
+    </section>
+
+    <!-- ABOUT VIEW -->
+    <section id="view-about" class="view-section">
+      <div class="card">
+        <h1>About Apex Roast Co.</h1>
+        <p class="muted" style="margin-bottom: 0.85rem;">
+          <strong>Apex Roast Co.</strong> started with a simple idea in Dehradun: give students and everyday coffee drinkers an all-day space where serious brewing and comfortable late-session seating meet.
+        </p>
+        <p class="muted">
+          Whether you stop by at 9:00 AM for a quick espresso, brew a slow V60 pour-over in the afternoon, or stay past midnight wrapping up coursework, the café is built to keep pace with you.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="margin-bottom: 0;">
+          <h2>What We Focus On</h2>
+          <ul class="bullet-list">
+            <li><strong>All-Day Brewing:</strong> Dialed-in espresso shots and clean pour-overs from morning until late night.</li>
+            <li><strong>Student Hangout Space:</strong> Practical seating, charging points, and a calm study atmosphere.</li>
+            <li><strong>Clear Ingredient Labels:</strong> Transparent vegan, dairy, nut, and gluten tags on every item.</li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-bottom: 0;">
+          <h2>Visit &amp; Contact Info</h2>
+          <ul class="bullet-list">
+            <li><strong>Address:</strong> Bidholi Road, Dehradun, Uttarakhand</li>
+            <li><strong>Hours:</strong> 8:30 AM – 1:30 AM (Monday – Sunday)</li>
+            <li><strong>Front Desk:</strong> +91 98970-11204</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / ORDER VIEW -->
+    <section id="view-contact" class="view-section">
+      <div class="card">
+        <h1>Contact or Place an Order</h1>
+        <p class="muted" style="margin-bottom: 1rem;">
+          Submit a pre-order, table inquiry, or question below. Entries are validated in your browser and logged for this session.
+        </p>
+
+        <div id="form-error" class="notice notice-error" role="alert"></div>
+        <div id="form-success" class="notice notice-success" role="status"></div>
+
+        <form id="cafe-form" novalidate>
+          <div class="form-row">
+            <div>
+              <label for="full-name">Your Name *</label>
+              <input type="text" id="full-name" placeholder="Enter your full name" required />
+            </div>
+            <div>
+              <label for="phone-num">10-Digit Mobile Number *</label>
+              <input type="tel" id="phone-num" maxlength="10" placeholder="e.g., 8090138351" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="request-type">Request Type</label>
+              <select id="request-type">
+                <option value="Pre-Order">Pre-Order</option>
+                <option value="Table / Late-Session Seat">Table / Late-Session Seat</option>
+                <option value="General Inquiry">General Inquiry</option>
+              </select>
+            </div>
+            <div>
+              <label for="menu-select">Select Menu Item (Optional)</label>
+              <select id="menu-select">
+                <option value="">-- Optional menu item --</option>
+                <option value="Apex House Espresso (₹80)">Apex House Espresso (₹80)</option>
+                <option value="Double Cortado (₹95)">Double Cortado (₹95)</option>
+                <option value="V60 Estate Pour-Over (₹140)">V60 Estate Pour-Over (₹140)</option>
+                <option value="Iced Cold Drip Pour-Over (₹150)">Iced Cold Drip Pour-Over (₹150)</option>
+                <option value="Spiced Paneer Focaccia (₹110)">Spiced Paneer Focaccia (₹110)</option>
+                <option value="Roasted Garlic & Herb Toast (₹85)">Roasted Garlic &amp; Herb Toast (₹85)</option>
+                <option value="Walnut Dark Chocolate Tart (₹95)">Walnut Dark Chocolate Tart (₹95)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="message-box">Order Details or Message *</label>
+            <textarea id="message-box" rows="3" placeholder="Tell us what you are ordering, your arrival time, or your question..." required></textarea>
+          </div>
+
+          <div class="btn-row" style="margin-top: 0.4rem;">
+            <button type="submit" class="btn btn-primary">Submit Request</button>
+            <button type="button" class="btn btn-secondary" onclick="resetCafeForm()">Clear</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Session Order / Inquiry History -->
+      <div class="card">
+        <h2>Session Orders &amp; Inquiries</h2>
+        <p class="muted" style="font-size: 0.85rem; margin-bottom: 0.65rem;">
+          Stored in browser memory for the active session (resets if the page is refreshed).
+        </p>
+        <div id="session-log" class="muted" style="font-size: 0.88rem;">
+          No orders or inquiries submitted in this session yet.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       FOOTER & UPES CS-1 PBL PROTOTYPE NOTE
+       ========================================================================= -->
+  <footer>
+    <div class="footer-wrap">
+      <span><strong>Apex Roast Co.</strong> &bull; Bidholi Road, Dehradun &bull; Open 8:30 AM – 1:30 AM</span>
+      <span>UPES CS-1 PBL Prototype: Academic student project demo; sample menu &amp; session-only form state.</span>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       CLIENT-SIDE STATE & INTERACTIVITY
+       ========================================================================= -->
+  <script>
+    // Menu items with category, price (INR), description, and dietary/allergen badges
+    const MENU_ITEMS = [
+      {
+        name: "Apex House Espresso",
+        category: "espresso",
+        price: 80,
+        desc: "Double shot pulled from medium-dark Indian beans with rich crema and cocoa notes.",
+        badges: [{ text: "Vegan", vegan: true }]
+      },
+      {
+        name: "Double Cortado",
+        category: "espresso",
+        price: 95,
+        desc: "Double espresso balanced with an equal measure of silky steamed milk.",
+        badges: [{ text: "Contains Dairy", vegan: false }]
+      },
+      {
+        name: "Iced Oat Latte",
+        category: "espresso",
+        price: 125,
+        desc: "Chilled double espresso poured over ice and plant-based oat milk.",
+        badges: [{ text: "Vegan", vegan: true }, { text: "Contains Gluten (Oats)", vegan: false }]
+      },
+      {
+        name: "V60 Estate Pour-Over",
+        category: "pour-over",
+        price: 140,
+        desc: "Slow hand-poured filter coffee highlighting bright citrus and clean body.",
+        badges: [{ text: "Vegan", vegan: true }]
+      },
+      {
+        name: "Iced Cold Drip Pour-Over",
+        category: "pour-over",
+        price: 150,
+        desc: "Crisp, low-acidity iced filter brew ideal for warm afternoon study sessions.",
+        badges: [{ text: "Vegan", vegan: true }]
+      },
+      {
+        name: "Spiced Paneer Focaccia",
+        category: "food",
+        price: 110,
+        desc: "Crisp house focaccia with herb-marinated paneer, peppers, and mint spread.",
+        badges: [{ text: "Contains Dairy", vegan: false }, { text: "Contains Gluten", vegan: false }]
+      },
+      {
+        name: "Roasted Garlic & Herb Toast",
+        category: "food",
+        price: 85,
+        desc: "Golden sourdough slices topped with confit garlic, thyme, and olive oil.",
+        badges: [{ text: "Vegan", vegan: true }, { text: "Contains Gluten", vegan: false }]
+      },
+      {
+        name: "Walnut Dark Chocolate Tart",
+        category: "food",
+        price: 95,
+        desc: "Crisp pastry shell filled with bittersweet dark chocolate ganache and toasted walnuts.",
+        badges: [
+          { text: "Contains Dairy", vegan: false },
+          { text: "Contains Nuts", vegan: false },
+          { text: "Contains Gluten", vegan: false }
+        ]
+      }
+    ];
+
+    // In-memory session list for orders and inquiries
+    const sessionEntries = [];
+
+    // Switch between Home, Menu, About, and Contact / Order views
+    function switchView(viewName) {
+      document.querySelectorAll(".view-section").forEach(function (section) {
+        section.classList.remove("active");
+      });
+
+      const activeSection = document.getElementById("view-" + viewName);
+      if (activeSection) {
+        activeSection.classList.add("active");
+      }
+
+      document.querySelectorAll(".nav-btn").forEach(function (btn) {
+        btn.classList.toggle("active", btn.dataset.view === viewName);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Render filtered menu cards
+    function renderMenu(category) {
+      const grid = document.getElementById("menu-grid");
+      const filtered = category === "all"
+        ? MENU_ITEMS
+        : MENU_ITEMS.filter(function (item) {
+            return item.category === category;
+          });
+
+      grid.innerHTML = filtered.map(function (item) {
+        const badgeHtml = item.badges.map(function (b) {
+          return '<span class="badge ' + (b.vegan ? "badge-vegan" : "") + '">' + escapeHtml(b.text) + "</span>";
+        }).join(" ");
+
+        return (
+          '<article class="info-card" style="display:flex; flex-direction:column; justify-content:space-between;">' +
+            "<div>" +
+              '<div class="flex-between">' +
+                "<h3>" + escapeHtml(item.name) + "</h3>" +
+                '<span class="price">&#8377;' + item.price + "</span>" +
+              "</div>" +
+              '<p class="muted" style="font-size:0.86rem; margin-top:0.25rem;">' + escapeHtml(item.desc) + "</p>" +
+            "</div>" +
+            '<div class="menu-card-footer">' +
+              '<div style="display:flex; flex-wrap:wrap; gap:0.35rem;">' + badgeHtml + "</div>" +
+              '<button type="button" class="inline-link-btn" onclick="selectItemForOrder(\'' +
+                escapeJs(item.name + " (₹" + item.price + ")") +
+              "')\">Add to Order</button>" +
+            "</div>" +
+          "</article>"
+        );
+      }).join("");
+    }
+
+    // Update active category button and re-render menu
+    function filterMenu(category, clickedBtn) {
+      document.querySelectorAll(".filter-btn").forEach(function (btn) {
+        btn.classList.remove("active");
+      });
+      if (clickedBtn) {
+        clickedBtn.classList.add("active");
+      }
+      renderMenu(category);
+    }
+
+    // Navigate to Contact / Order form with item pre-selected
+    function selectItemForOrder(itemLabel) {
+      switchView("contact");
+      const selectEl = document.getElementById("menu-select");
+      const messageEl = document.getElementById("message-box");
+      selectEl.value = itemLabel;
+      if (!messageEl.value.trim()) {
+        messageEl.value = "Pre-order: " + itemLabel;
+      }
+      messageEl.focus();
+    }
+
+    // Handle form validation and add entry to current session list
+    document.getElementById("cafe-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const errorEl = document.getElementById("form-error");
+      const successEl = document.getElementById("form-success");
+      errorEl.classList.remove("show");
+      successEl.classList.remove("show");
+
+      const name = document.getElementById("full-name").value.trim();
+      const phone = document.getElementById("phone-num").value.trim();
+      const reqType = document.getElementById("request-type").value;
+      const selectedItem = document.getElementById("menu-select").value;
+      const message = document.getElementById("message-box").value.trim();
+
+      if (name.length < 2) {
+        errorEl.textContent = "Please enter your name (at least 2 characters).";
+        errorEl.classList.add("show");
+        return;
+      }
+
+      if (!/^[6-9]\d{9}$/.test(phone)) {
+        errorEl.textContent = "Please enter a valid 10-digit mobile number starting with 6–9.";
+        errorEl.classList.add("show");
+        return;
+      }
+
+      if (!selectedItem && message.length < 3) {
+        errorEl.textContent = "Please select a menu item or enter your order/inquiry message.";
+        errorEl.classList.add("show");
+        return;
+      }
+
+      const refCode = "ARC-" + Math.floor(1000 + Math.random() * 9000);
+      const details = [selectedItem, message].filter(Boolean).join(" — ");
+
+      sessionEntries.unshift({
+        refCode: refCode,
+        name: name,
+        phone: phone,
+        reqType: reqType,
+        details: details
+      });
+
+      successEl.innerHTML =
+        "<strong>Logged (" + escapeHtml(refCode) + ")</strong> for <strong>" + escapeHtml(name) + "</strong> (" +
+        escapeHtml(reqType) + "): " + escapeHtml(details);
+      successEl.classList.add("show");
+
+      renderSessionLog();
+      this.reset();
+    });
+
+    function renderSessionLog() {
+      const logEl = document.getElementById("session-log");
+      if (sessionEntries.length === 0) {
+        logEl.textContent = "No orders or inquiries submitted in this session yet.";
+        return;
+      }
+
+      logEl.innerHTML = sessionEntries.map(function (entry) {
+        return (
+          '<div class="history-item">' +
+            "<strong>" + escapeHtml(entry.refCode) + "</strong> &bull; " +
+            escapeHtml(entry.name) + " (" + escapeHtml(entry.reqType) + ")<br />" +
+            "<span>" + escapeHtml(entry.details) + "</span>" +
+          "</div>"
+        );
+      }).join("");
+    }
+
+    function resetCafeForm() {
+      document.getElementById("cafe-form").reset();
+      document.getElementById("form-error").classList.remove("show");
+      document.getElementById("form-success").classList.remove("show");
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = String(str);
+      return div.innerHTML;
+    }
+
+    function escapeJs(str) {
+      return String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    // Initial render
+    renderMenu("all");
+  </script>
+</body>
+</html>
